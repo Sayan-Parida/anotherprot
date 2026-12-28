@@ -1,0 +1,11 @@
+{
+  "name": "sayan-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "preview": "node server.mjs dist"
+  },
+  "engines": { "node": ">=22" }
+}

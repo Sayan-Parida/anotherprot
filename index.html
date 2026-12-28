@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sayan is a software engineer who enjoys building useful things. Explore his work and an interactive countryside landscape.">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Sayan · Software Engineer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { if (localStorage.getItem('sayan-theme') === 'night') document.documentElement.dataset.theme = 'night' } catch {}
+  </script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="dock" aria-label="Portfolio">
+      <a class="icon-control" href="#home" data-icon="home" data-tooltip="Home" aria-label="Home" aria-current="location"></a>
+      <a class="icon-control" href="#projects" data-icon="folder" data-tooltip="Projects" aria-label="Projects"></a>
+      <a class="icon-control" href="#gallery" data-icon="gallery" data-tooltip="Gallery" aria-label="Gallery"></a>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <button class="icon-control" id="theme" type="button" aria-keyshortcuts="D N" aria-label="Switch to night"></button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home" class="home" aria-label="Home">
+      <figure class="scene" aria-describedby="scene-help">
+        <div class="scene-window">
+          <div class="scene-mat">
+            <img class="painting day-painting" src="assets/day.webp" srcset="assets/day-small.webp 800w, assets/day.webp 1600w" sizes="(max-width: 844px) calc(100vw - 40px), 800px" width="1600" height="616" fetchpriority="high" alt="A hand-painted Japanese temple, nestled among summer grass and forested hills in the countryside.">
+            <img class="painting dusk-painting" src="assets/dusk.webp" srcset="assets/dusk-small.webp 800w, assets/dusk.webp 1600w" sizes="(max-width: 844px) calc(100vw - 40px), 800px" width="1600" height="616" fetchpriority="low" alt="">
+            <img class="painting night-painting" src="assets/night.webp" srcset="assets/night-small.webp 800w, assets/night.webp 1600w" sizes="(max-width: 844px) calc(100vw - 40px), 800px" width="1600" height="616" fetchpriority="low" alt="">
+            <canvas class="scene-light" aria-hidden="true"></canvas>
+            <canvas class="scene-life" aria-hidden="true"></canvas>
+          </div>
+          <div class="sound-controls" role="group" aria-label="Landscape audio">
+            <button type="button" class="icon-control" data-sound="ambience" aria-label="Environmental sound" aria-pressed="false"></button>
+            <button type="button" class="icon-control" data-sound="music" aria-label="Background music" aria-pressed="false"></button>
+          </div>
+          <button type="button" class="scene-hotspot temple" aria-label="Ring the temple bell"></button>
+          <button type="button" class="scene-hotspot chime" aria-label="Ring the wind chime"></button>
+          <button type="button" class="scene-hotspot meadow" aria-label="Send a gust through the grass"></button>
+        </div>
+        <figcaption class="scene-caption">
+          <span class="scene-title">A meadow in Nara</span>
+          <div class="scene-actions">
+            <span class="scene-period" aria-live="polite">Daylight</span>
+            <button type="button" class="icon-control" id="motion" aria-label="Pause landscape motion" aria-pressed="false"></button>
+          </div>
+          <span id="scene-help" class="visually-hidden">Move through the grass to stir it. Tap the meadow for a gust, and the temple or wind chime for a sound. Use the landscape pause button, D for day and N for night.</span>
+          <span class="visually-hidden" role="status" id="scene-status"></span>
+        </figcaption>
+      </figure>
+
+      <div class="intro">
+        <h1>Hi, I'm <strong data-person="name">Sayan</strong><button id="avatar" class="avatar" type="button" aria-label="Wave to pixel Sayan" data-tooltip="Say hi"><canvas width="24" height="28" aria-hidden="true"></canvas></button><wbr><span> — a <strong data-person="profession">software engineer</strong> who enjoys building useful things.</span></h1>
+        <div class="socials" id="intro-socials" aria-label="Contact and social links"></div>
+      </div>
+    </section>
+
+    <div class="reading-column">
+      <section class="portfolio-section" id="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Experience</h2>
+        <div id="experience-list"><p class="empty-note">Experience details are forthcoming.</p></div>
+      </section>
+
+      <section class="portfolio-section" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Selected Projects</h2>
+        <div class="project-list" id="project-list"></div>
+      </section>
+
+      <section class="portfolio-section" id="gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title">Gallery</h2>
+        <div class="gallery-list" id="gallery-list"></div>
+      </section>
+
+      <section class="portfolio-section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div id="contact-list"></div>
+      </section>
+
+      <footer class="site-footer">
+        <span data-person="name">Sayan</span>
+        <a href="#home" class="back-top" aria-label="Back to top">Back to top <span data-icon="up"></span></a>
+      </footer>
+    </div>
+  </main>
+
+  <dialog id="gallery-dialog" aria-labelledby="gallery-caption">
+    <div class="gallery-dialog-bar">
+      <p id="gallery-caption"></p>
+      <form method="dialog"><button type="submit" class="icon-control" aria-label="Close image" data-tooltip="Close" data-icon="close" autofocus></button></form>
+    </div>
+    <img width="1600" height="616" alt="">
+  </dialog>
+</body>
+</html>
