@@ -8,12 +8,11 @@ export const portfolio = {
   },
   experience: [
     {
-      name: 'KPMG', role: 'Academic Trainee', status: 'Upcoming',
+      name: 'KPMG', role: 'Academic Trainee', status: 'Upcoming', location: 'Gurgaon',
       description: 'Joining the Digital Solutions – Strategy & Insights team.'
     },
     {
-      name: 'Team Computers', role: 'Data Analyst Intern', location: 'Gurgaon · Remote',
-      description: 'Used SQL joins and aggregations to prepare data for reporting, then built Tableau dashboards to show trends and key metrics.'
+      name: 'Team Computers', role: 'Data Analyst Intern', location: 'Gurgaon · Remote'
     }
   ],
   projects: [
